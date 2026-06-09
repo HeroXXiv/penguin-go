@@ -1,0 +1,28 @@
+---
+description: 微信小游戏前端开发约束与 API 使用注意
+globs: frontend/**/*
+alwaysApply: false
+---
+
+# 微信小游戏前端规范
+
+## 开发环境
+
+- 使用[微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)进行调试与上传
+- 推荐 TypeScript；开发者工具内置 TS 编译器
+- 使用 npm 包时需在工具中执行「构建 npm」
+
+## 代码约定
+
+- 优先使用小游戏框架 `import engine from "engine"` 获取类型提示
+- 避免使用 Node.js 内置模块与浏览器不兼容的 API（如 `window`、`Function` 构造器）
+- npm 依赖仅支持纯 JS 包，不支持 native addon
+
+## 引擎导出
+
+若使用 Cocos / Laya / Unity 导出，导入微信开发者工具时选择包含 `project.config.json` 的 minigame 目录。
+
+## 范围
+
+- 业务逻辑放 frontend/，不将后端代码混入客户端目录
+- 接口类型与契约优先引用 contracts/ 中的定义

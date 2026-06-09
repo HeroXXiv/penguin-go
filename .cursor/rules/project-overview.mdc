@@ -1,0 +1,42 @@
+---
+description: penguin-go 项目目标、目录约定与协作概要
+alwaysApply: true
+---
+
+# 项目概要
+
+- 项目名：penguin-go，目标为设计并开发一款**微信小游戏**
+- 工作范围：仅当前仓库，不操作其他仓库
+- 默认中文沟通；最小 diff；不擅自 commit/push
+
+## 目录职责
+
+| 路径 | 用途 |
+|------|------|
+| frontend/ | 微信小游戏客户端代码 |
+| backend/ | 自建后端服务（语言待定） |
+| contracts/ | 前后端接口契约 |
+| docs/requirements/ | 系统需求文档 |
+| docs/requirements/changelog/ | 需求变更历史 |
+| docs/api/ | 接口设计文档 |
+| docs/database/ | 数据库设计 |
+| .cursor/skills/ | 项目级 Agent Skills |
+| .cursor/mcp/ | 项目 MCP 定义 |
+
+## 技术选型（待冻结）
+
+- 前端：微信小游戏（引擎/框架待定）
+- 后端：Go / Java / Python / Node 均可，选定后更新 AGENTS.md
+- 数据库：待定；设计文档放 docs/database/
+
+## 环境备忘
+
+- 已具备：Node 24、Go 1.26、Java 25、Python 3.9、Git、Docker、微信开发者工具 2.01.2510290
+- 待补装：按需 Maven/TypeScript/MySQL/Redis
+- 微信工具路径：`C:\Program Files (x86)\Tencent\微信web开发者工具\wechatdevtools.exe`
+
+## 文档维护
+
+- 需求变更必须同步写入 docs/requirements/changelog/CHANGELOG.md
+- **合并优先**：除非用户明确要求单独记录，变更应合并到 CHANGELOG.md 当前最新条目
+- 团队约定变更优先更新 rules，保持 AGENTS.md 精简

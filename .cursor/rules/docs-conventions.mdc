@@ -1,0 +1,37 @@
+---
+description: 需求文档、接口文档与变更记录编写规范
+globs: docs/**/*
+alwaysApply: false
+---
+
+# 文档编写规范
+
+## 需求文档（docs/requirements/）
+
+- `PRD.md`：产品需求主文档，描述功能、用户故事、验收标准
+- 新增或修改需求时，同步更新 `changelog/CHANGELOG.md`
+
+## 变更记录格式
+
+**合并优先**：除非用户明确要求单独记录，变更应合并到 `CHANGELOG.md` 当前最新条目的「详情」中，同日期/同主题的跟进修改不另起标题。
+
+需要新条目时，在 `docs/requirements/changelog/CHANGELOG.md` 顶部追加：
+
+```markdown
+## YYYY-MM-DD — 变更标题
+
+- **类型**：新增 / 修改 / 废弃
+- **影响范围**：前端 / 后端 / 接口 / 数据库
+- **摘要**：一句话说明
+- **详情**：具体变更内容
+```
+
+## 接口文档（docs/api/）
+
+- 描述 REST/WebSocket 等接口的设计意图、鉴权、错误码
+- 机器可读的契约（OpenAPI 等）放 contracts/
+
+## 数据库文档（docs/database/）
+
+- 记录 ER 图、表结构、索引、迁移策略
+- DDL 变更需注明版本与回滚方案
