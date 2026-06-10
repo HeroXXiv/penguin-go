@@ -5,10 +5,10 @@
   "description": "penguin-go 微信小游戏客户端",
   "scripts": {
     "build": "tsc",
-    "dev:open": "node scripts/wechat-devtools.mjs open",
-    "dev:preview": "npm run build && node scripts/wechat-devtools.mjs preview",
-    "dev:refresh": "node scripts/wechat-devtools.mjs refresh",
-    "dev:islogin": "node scripts/wechat-devtools.mjs islogin"
+    "dev:open": "node --env-file=../.env scripts/wechat-devtools.mjs open",
+    "dev:preview": "npm run build && node --env-file=../.env scripts/wechat-devtools.mjs preview",
+    "dev:refresh": "node --env-file=../.env scripts/wechat-devtools.mjs refresh",
+    "dev:islogin": "node --env-file=../.env scripts/wechat-devtools.mjs islogin"
   },
   "devDependencies": {
     "minigame-api-typings": "^3.8.19",

@@ -5,13 +5,14 @@
 ## 前置条件
 
 - [ ] 已在 [微信公众平台](https://mp.weixin.qq.com/) 注册**小游戏**账号（非普通小程序）
-- [ ] 账号已获得 AppID，且与 `project.config.json` 中 `appid` 一致（当前：`wxe7b6caece460dc2d`）
-- [ ] 本机已安装微信开发者工具 2.01.2510290  
-  路径：`C:\Program Files (x86)\Tencent\微信web开发者工具\wechatdevtools.exe`
+- [ ] 账号已获得 AppID，且与 `project.config.json` 中 `appid` 一致（本地备忘见根目录 `.env` 中 `WECHAT_APPID`）
+- [ ] 本机已安装微信开发者工具（路径见根目录 [`.env.example`](../.env.example) 中 `WECHAT_DEVTOOLS_EXE`）
 
 若 AppID 与账号不匹配，请在 `project.config.json` 中修改为你在公众平台看到的 AppID，或在导入项目时选择正确的 AppID。
 
 ## 本地开发（命令行）
+
+首次使用请先在仓库根目录执行 `copy .env.example .env` 并按本机修改。
 
 在 `frontend/` 目录：
 
@@ -22,7 +23,7 @@ npm run dev:open       # 打开/刷新微信开发者工具中的项目
 npm run dev:preview    # 编译 + 真机预览
 ```
 
-环境变量见 `.env.example`；详细说明见 [docs/environment.md](../docs/environment.md#cli--http-命令行集成)。
+环境变量见根目录 [`.env.example`](../.env.example)；详细说明见 [docs/environment.md](../docs/environment.md#cli--http-命令行集成)。
 
 ## 第二步：导入并本地调试
 
@@ -72,7 +73,7 @@ npm run dev:preview    # 编译 + 真机预览
 
 ## 发布后建议
 
-- 在 `project.private.config.json` 中记录的 `libVersion`（当前 `3.16.1`）与真机基础库兼容性，可在公众平台查看用户基础库分布后决定是否调整最低基础库
+- 在 `project.private.config.json` 中记录的 `libVersion` 与真机基础库兼容性，可在公众平台查看用户基础库分布后决定是否调整最低基础库
 - 下一迭代可在此框架上扩展：资源加载、场景管理、与 `contracts/` 对齐的网络层等
 - 每次发版重复 **上传 → 体验版验证 → 提审 → 发布** 流程
 

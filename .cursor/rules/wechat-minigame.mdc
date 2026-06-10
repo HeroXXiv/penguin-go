@@ -12,7 +12,7 @@ alwaysApply: false
 - 推荐 TypeScript；本地用 `npm run build` 将 `game.ts` 编译为 `game.js`
 - 类型包使用 `minigame-api-typings`（小游戏），勿用 `miniprogram-api-typings`（小程序）
 - 使用 npm 包时需在工具中执行「构建 npm」
-- 工具需开启 **设置 → 安全 → 服务端口**（默认端口见 `frontend/.env.example`）
+- 工具需开启 **设置 → 安全 → 服务端口**（端口见根目录 `.env.example` 中 `WECHAT_DEVTOOLS_PORT`）
 
 ## Cursor / Agent 验证流程
 
@@ -24,12 +24,14 @@ alwaysApply: false
 4. `npm run dev:refresh` — 重建文件监听（工具未感知文件变更时使用）
 5. `npm run dev:islogin` — 检查工具登录状态（预览/上传前）
 
-环境变量（可选，见 `frontend/.env.example`）：
+环境变量（可选，见根目录 `.env.example`，npm scripts 通过 `--env-file=../.env` 加载）：
 
 | 变量 | 说明 |
 |------|------|
-| `WECHAT_DEVTOOLS_PORT` | HTTP 服务端口，默认 `57445` |
+| `WECHAT_DEVTOOLS_PORT` | HTTP 服务端口 |
 | `WECHAT_PROJECT` | 项目绝对路径，默认 `frontend/` 目录 |
+| `WECHAT_CLI` | 手动 CLI 调用时的 `cli.bat` 路径 |
+| `WECHAT_DEVTOOLS_EXE` | 可执行文件路径（手动启动参考） |
 
 HTTP 接口前缀：`http://127.0.0.1:{port}/v2/`（[官方文档](https://developers.weixin.qq.com/miniprogram/dev/devtools/http.html)）
 

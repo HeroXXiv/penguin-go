@@ -21,9 +21,10 @@ penguin-go/
 
 ## 快速开始
 
-1. 使用本机已安装的[微信开发者工具](docs/environment.md#微信开发者工具)导入 `frontend/` 目录
-2. 查看 [docs/environment.md](docs/environment.md) 了解本机环境与补装建议
-3. 阅读 [docs/requirements/PRD.md](docs/requirements/PRD.md) 了解产品需求（待填写）
+1. 复制环境配置：`copy .env.example .env`（Linux/macOS：`cp .env.example .env`），按本机修改 `WECHAT_*` 等变量
+2. 使用本机已安装的[微信开发者工具](docs/environment.md#微信开发者工具)导入 `frontend/` 目录
+3. 查看 [docs/environment.md](docs/environment.md) 了解环境要求与补装建议
+4. 阅读 [docs/requirements/PRD.md](docs/requirements/PRD.md) 了解产品需求（待填写）
 
 ## 开发说明
 

@@ -20,9 +20,11 @@ const COMMANDS = {
 function usage() {
   console.error(`用法: node scripts/wechat-devtools.mjs <${Object.keys(COMMANDS).join('|')}>`);
   console.error('');
-  console.error('环境变量:');
+  console.error('环境变量（见仓库根 .env.example，npm scripts 通过 --env-file=../.env 加载）:');
   console.error('  WECHAT_DEVTOOLS_PORT  HTTP 服务端口，默认 57445');
   console.error('  WECHAT_PROJECT        项目绝对路径，默认 frontend/ 目录');
+  console.error('  WECHAT_CLI            cli.bat 路径，供手动 CLI 调用');
+  console.error('  WECHAT_DEVTOOLS_EXE   可执行文件路径，供手动启动参考');
   process.exit(1);
 }
 

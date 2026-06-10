@@ -4,10 +4,10 @@
 
 ## 开发环境
 
-1. 本机已安装微信开发者工具（2.01.2510290）
-   - 路径：`C:\Program Files (x86)\Tencent\微信web开发者工具\wechatdevtools.exe`
-2. 打开工具 → 小游戏 → 导入 → 选择本目录（需包含 `project.config.json`）
-3. 使用 AppID 或测试号进行开发
+1. 安装[微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)（路径配置见仓库根 [`.env.example`](../.env.example) 中 `WECHAT_DEVTOOLS_EXE`）
+2. 在仓库根目录执行 `copy .env.example .env` 并按本机修改 `WECHAT_*` 变量
+3. 打开工具 → 小游戏 → 导入 → 选择本目录（需包含 `project.config.json`）
+4. 使用 AppID 或测试号进行开发（AppID 以 `project.config.json` 为准，本地备忘见 `.env` 中 `WECHAT_APPID`）
 
 ## 技术选型（待定）
 
@@ -21,4 +21,4 @@
 
 ## 状态
 
-当前为空目录，待技术选型后初始化项目文件。
+当前为最小可运行框架（`game.ts` → `game.js`），详见 [deployment.md](deployment.md)。

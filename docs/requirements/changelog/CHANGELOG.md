@@ -16,3 +16,4 @@
   - 确认本机已安装微信开发者工具 2.01.2510290
     - 路径：`C:\Program Files (x86)\Tencent\微信web开发者工具\wechatdevtools.exe`
     - 已更新 docs/environment.md 与相关说明
+  - 本机路径/端口/AppID 备忘迁入仓库根 `.env` / `.env.example`；md 文档去本机化；`frontend/.env.example` 迁移至根目录；`frontend` npm scripts 通过 `node --env-file=../.env` 加载配置
