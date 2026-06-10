@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "module": "CommonJS",
+    "lib": ["ES2017"],
+    "strict": true,
+    "noImplicitAny": true,
+    "moduleResolution": "node",
+    "types": ["minigame-api-typings"]
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules"]
+}

@@ -9,8 +9,29 @@ alwaysApply: false
 ## 开发环境
 
 - 使用[微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)进行调试与上传
-- 推荐 TypeScript；开发者工具内置 TS 编译器
+- 推荐 TypeScript；本地用 `npm run build` 将 `game.ts` 编译为 `game.js`
+- 类型包使用 `minigame-api-typings`（小游戏），勿用 `miniprogram-api-typings`（小程序）
 - 使用 npm 包时需在工具中执行「构建 npm」
+- 工具需开启 **设置 → 安全 → 服务端口**（默认端口见 `frontend/.env.example`）
+
+## Cursor / Agent 验证流程
+
+修改 `frontend/` 下代码后，按以下顺序验证（优先 npm scripts，勿假设 GUI 已手动编译）：
+
+1. `cd frontend && npm run build` — 生成 `game.js`（微信运行时入口）
+2. `npm run dev:open` — 通过 HTTP 打开/刷新项目并触发工具编译
+3. `npm run dev:preview` — build + 预览（等价于步骤 1 后调用 preview）
+4. `npm run dev:refresh` — 重建文件监听（工具未感知文件变更时使用）
+5. `npm run dev:islogin` — 检查工具登录状态（预览/上传前）
+
+环境变量（可选，见 `frontend/.env.example`）：
+
+| 变量 | 说明 |
+|------|------|
+| `WECHAT_DEVTOOLS_PORT` | HTTP 服务端口，默认 `57445` |
+| `WECHAT_PROJECT` | 项目绝对路径，默认 `frontend/` 目录 |
+
+HTTP 接口前缀：`http://127.0.0.1:{port}/v2/`（[官方文档](https://developers.weixin.qq.com/miniprogram/dev/devtools/http.html)）
 
 ## 代码约定
 
@@ -26,3 +47,4 @@ alwaysApply: false
 
 - 业务逻辑放 frontend/，不将后端代码混入客户端目录
 - 接口类型与契约优先引用 contracts/ 中的定义
+- 发布流程见 `frontend/deployment.md`；CLI 上传仅到开发版本，提审/发布在公众平台完成

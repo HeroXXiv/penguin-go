@@ -1,0 +1,17 @@
+{
+  "name": "penguin-go-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "penguin-go 微信小游戏客户端",
+  "scripts": {
+    "build": "tsc",
+    "dev:open": "node scripts/wechat-devtools.mjs open",
+    "dev:preview": "npm run build && node scripts/wechat-devtools.mjs preview",
+    "dev:refresh": "node scripts/wechat-devtools.mjs refresh",
+    "dev:islogin": "node scripts/wechat-devtools.mjs islogin"
+  },
+  "devDependencies": {
+    "minigame-api-typings": "^3.8.19",
+    "typescript": "^5.8.3"
+  }
+}
